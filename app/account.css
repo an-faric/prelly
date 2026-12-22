@@ -1,0 +1,58 @@
+.user-link[aria-pressed=true] { color:var(--accent) }
+.user-link i { width:8px; height:8px; background:#cc953e; border-radius:50% }
+.user-link i.saved { background:var(--green) }
+.user-link i.retry { background:var(--accent) }
+.loading-cloud { font:600 36px var(--serif); text-align:center; padding:24vh 0 }
+.account { margin:12px auto 60px; max-width:950px }
+.login { margin:8vh auto; text-align:center; max-width:520px }
+.login h1 { margin-block:22px }
+.account p { color:var(--muted); line-height:1.55 }
+.login form { margin:28px auto; max-width:380px; text-align:left }
+.login button { width:100%; margin-bottom:12px }
+.login input, .desk textarea { display:block; font:inherit; width:100%; border:1px solid #87938e; border-radius:6px; background:white; padding:13px; margin:6px 0 15px }
+.desk textarea { min-height:160px }
+.desk pre { white-space:pre-wrap; overflow-wrap:anywhere }
+.sync-row,.sync-row span,.league-banner,.league-header,.online-result,.league-header .points,.consent { display:flex; align-items:center; gap:10px }
+.sync-row,.league-header,.league-banner,.online-result { justify-content:space-between }
+.sync-row,.online-result { border-block:1px solid var(--rule); padding:6px 0; color:var(--green) }
+.online-result+.online-result { border-top:0 }
+.league-banner { margin:25px 0; background:#e2eee4; border-radius:10px; padding:24px 28px; gap:38px }
+.account h2 { margin:0 0 10px }
+.cloud-columns { display:grid; grid-template-columns:1.2fr 1fr; gap:48px; margin-bottom:32px }
+.cloud-columns h2:not(:first-child) { margin-top:26px }
+.consent { align-items:flex-start }
+.consent input { accent-color:var(--green); width:20px; height:20px; flex:none }
+.account .outline,.receipt fieldset,.desk fieldset { margin-block:15px }
+.ranking fieldset { margin-block:15px }
+.ranking table { width:100%; font-size:16px; border-collapse:collapse; text-align:left }
+.ranking td,.ranking th { border-bottom:1px solid var(--rule); padding:10px 4px }
+.ranking .mine { background:#e2eee4 }
+.league { padding-bottom:40px }
+.league .points { margin-left:auto }
+.league .board { height:clamp(390px,52vh,670px) }
+.league .prompt { padding:8px 0 18px }
+.receipts { margin:24px auto; max-width:720px }
+.league .actions { margin-top:16px }
+.receipt summary b { margin-left:auto }
+@media (max-width:960px) {
+  .league .board { height:auto }
+  .cloud-columns { grid-template-columns:1fr; gap:30px }
+  .league-banner { gap:16px; align-items:flex-start; flex-direction:column }
+  .user-link span { display:none }
+}
+@media (max-width:640px) {
+  .user-link { position:relative; justify-content:center; min-width:30px }
+  .user-link i { position:absolute; top:5px; right:0 }
+  nav:has(.user-link) .flame { display:none }
+  .ranking table { font-size:14px }
+  .ranking fieldset button { padding:6px 10px }
+  .online-result { font-size:14px; flex-wrap:wrap }
+  .sync-row { font-size:15px }
+  .login { margin-block:24px }
+  .league-banner { padding:18px }
+}
+.league-banner .primary { flex-shrink:0; gap:10px; white-space:nowrap }
+@media (max-width:375px) {
+  .league-banner .primary { padding-inline:12px; font-size:15px }
+  .league-header .points::after { display:none }
+}

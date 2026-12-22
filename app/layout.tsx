@@ -1,5 +1,6 @@
 import "./styles.css";
 import "./mvp.css";
+import "./account.css";
 
 export const metadata = {
   title: "118 · Think beyond the obvious.",

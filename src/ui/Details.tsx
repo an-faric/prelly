@@ -52,7 +52,7 @@ export function Help({ lang, saved }: { lang: Language; saved: boolean }) {
 const folded = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 
 export function Picker({ lang, q, allowed, used, selection, pick }: {
-  lang: Language; q: Question; allowed:number[]; used: number[]; selection: number | null; pick: (z: number) => void;
+  lang: Language; q: Pick<Question,"prompt"|"hidden">; allowed:number[]; used: number[]; selection: number | null; pick: (z: number) => void;
 }) {
   const t = messages[lang];
   const [query, setQuery] = useState("");

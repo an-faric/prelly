@@ -15,7 +15,7 @@ export const empty: Player = {
   language:"es", active:null, history:[], daily:null, practice:null, free:null,
 };
 
-export type Action = PlayAction | {type:"language"; language:Language} | {type:"home"} |
+export type Action = {type:"merge";history:Game[]} | PlayAction | {type:"language"; language:Language} | {type:"home"} |
   {type:"daily"} | {type:"practice"} | {type:"resumePractice"} | {type:"resume"} |
   {type:"free"; settings:Settings; deck:number[]};
 
@@ -31,6 +31,19 @@ function rollover(p: Player, now: number): Player {
 export function reducePlayer(state: Player, action: Action, now: number): Player {
   const p = rollover(state, now);
   switch (action.type) {
+    case "merge": {
+      const byTime=new Map(p.history.map(g=>[g.finished,g]));
+      const days=new Set(p.history.filter(g=>g.mode==="daily").map(g=>g.day));
+      for(const game of action.history) {
+        if(byTime.has(game.finished) || (game.mode==="daily" && days.has(game.day))) continue;
+        byTime.set(game.finished,game);
+        if(game.mode==="daily") days.add(game.day);
+      }
+      if(byTime.size===p.history.length) return p;
+      const history=[...byTime.values()].sort((a,b)=>a.finished!-b.finished!);
+      const daily=history.find(g=>g.mode==="daily" && g.day===utcDay(now));
+      return {...p,history,daily:daily && !p.daily?.finished ? daily : p.daily};
+    }
     case "language": return { ...p, language:action.language };
     case "home": return { ...p, active:null };
     case "resumePractice": return p.practice ? { ...p, active:"practice" } : p;

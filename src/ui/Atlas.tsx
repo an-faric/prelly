@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, ChartNoAxesColumn, Check, CircleHelp, Flame, House, List, MousePointer2, Timer, Trophy, X } from "lucide-react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { CircleUserRound, ArrowLeft, ArrowRight, BookOpen, ChartNoAxesColumn, Check, CircleHelp, Flame, House, List, MousePointer2, Timer, Trophy, X } from "lucide-react";
 import { element } from "../content/elements";
 import type { Language } from "../content/questions";
 import { awarded, deal, defaults, questionAt, revealed, summary, total, utcDay, type Game, type Settings } from "../domain/game";
@@ -12,11 +12,12 @@ import { useGame } from "../local/useGame";
 import { Table, massLabel } from "./Table";
 import { Dialog, Help, Picker, Review } from "./Details";
 import { Home } from "./Home";
+import { useSync, type Connection, type Sync } from "../cloud/sync";
 import { Setup } from "./Settings";
 import { Collection, Stats, Summary } from "./Progress";
 
 type Modal = "help" | "list" | number | null;
-type View = "home" | "setup" | "collection" | "stats";
+type View = "account" | "home" | "setup" | "collection" | "stats";
 
 function secondsLeft(game:Game,now:number) {
   return game.deadline===null ? null : Math.max(0, Math.min(game.settings.seconds, Math.ceil((game.deadline-now)/1000)));
@@ -103,8 +104,11 @@ function Play({game,lang,dispatch,now,open}:{
   </>;
 }
 
-export function Atlas() {
-  const {player,status,dispatch}=useGame();
+export function Atlas({api,renderAccount}:{
+  api?:Connection; renderAccount?:(lang:Language,sync:Sync)=>ReactNode;
+}) {
+  const {player,status,dispatch}=useGame(api?.id);
+  const sync=useSync(api,player.history,status!=="loading",dispatch);
   const lang=player.language;
   const game=player.active ? player[player.active] : null;
   const t=messages[lang];
@@ -177,6 +181,11 @@ export function Atlas() {
           <button className="plain nav-link" aria-label={t.stats} aria-pressed={view==="stats"} onClick={()=>go("stats")}>
             <ChartNoAxesColumn/><span>{t.stats}</span>
           </button>
+          {api && <button className="plain user-link" aria-pressed={view==="account"} onClick={()=>go("account")}
+            aria-label={lang==="es"?"Cuenta y liga":"Account and league"}>
+            <CircleUserRound/><span>{lang==="es"?"Cuenta y liga":"Account and league"}</span>
+            {api.id && <i className={sync.state}/>}
+          </button>}
           <span className="flame" aria-label={`${t.streak} · ${stats.streak}`} title={t.streak}><Flame/>{stats.streak}</span>
         </>}
         <div className="languages" role="group" aria-label={t.language}>
@@ -192,6 +201,7 @@ export function Atlas() {
       {loading ? null : game ? summary(game) ?
         <Summary game={game} lang={lang} stats={stats} review={setModal} restart={restart} configure={()=>go("setup")}/> :
         <Play game={game} lang={lang} dispatch={dispatch} now={now} open={setModal}/> :
+        view==="account" ? renderAccount?.(lang,sync) :
         view==="setup" ? <Setup lang={lang} initial={player.free?.settings??defaults}
           replacing={!!player.free && !summary(player.free)} start={free}/> :
         view==="collection" ? <Collection lang={lang} stats={stats}/> :

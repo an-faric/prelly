@@ -2,12 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import { createStore, get, update } from "idb-keyval";
 import { empty, isPlayer, migrate, reducePlayer, type Action, type Player } from "../domain/player";
 
-const key = "session-v2";
+const guestKey = "session-v2";
 const storage = createStore("118-atlas", "games");
 type Save = { revision: number; player: Player };
 type Status = "loading" | "ready" | "memory" | "invalid" | "conflict";
 
-export function useGame() {
+export async function guestHistory() {
+  const saved=await get<Save>(guestKey,storage);
+  return saved && isPlayer(saved.player) ? saved.player.history : [];
+}
+
+export function useGame(account?:string|null) {
+  const key=account ? "profile-v3-"+account : guestKey;
   const [player, setPlayer] = useState(empty);
   const [status, setStatus] = useState<Status>("loading");
   const current = useRef<Save>({ revision: 0, player: empty });
@@ -18,7 +24,7 @@ export function useGame() {
     async function load() {
       try {
         const saved = await get<Save>(key, storage);
-        const snapshot = saved ? saved.player :
+        const snapshot = saved ? saved.player : account ? empty :
           migrate((await get("session-v1",storage))?.game, Date.now());
         if (!active) return;
         const valid = isPlayer(snapshot) && (!saved || Number.isSafeInteger(saved.revision));
@@ -32,7 +38,7 @@ export function useGame() {
     }
     void load();
     return () => { active = false; };
-  }, []);
+  }, [key,account]);
 
   function dispatch(action: Action) {
     if (status === "loading") return;
