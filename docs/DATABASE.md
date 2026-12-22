@@ -1,5 +1,13 @@
 # Modelo relacional inicial
 
+## Esquema efectivo en F3
+
+La [migración versionada](../supabase/migrations/20261222000100_atlas.sql) es la referencia ejecutable. El esquema `atlas_private` contiene ocho tablas con RLS y permisos directos revocados. `profiles` enlaza con Auth. `backups` guarda partidas personales. `questions` contiene entradas bilingües con autor y revisor distintos. `challenges` e `items` fijan día, orden y niveles. `attempts` y `answers` registran los intentos y puntuaciones verificadas. `reports` referencia entregas existentes.
+
+La función `public.atlas` usa un entorno de resolución de nombres fijo, valida la identidad por `auth.uid()` y limita las operaciones de revisor. Las tablas privadas no se exponen al navegador. No se acepta un identificador de propietario para cambiar de cuenta. La clasificación solo devuelve alias, totales y puesto. La administración de permisos y la revisión de la política de conservación quedan fuera del cliente.
+
+Las tablas normalizadas de las secciones siguientes son una propuesta de evolución.
+
 ## Catálogo, identidades y evidencia
 
 Diseño para PostgreSQL a partir de F3. En las fases locales se conservan los mismos identificadores de ciencia, pregunta, versión y evento. Las claves simples `id` son UUID salvo Z, códigos y fechas. PK identifica la clave primaria, FK la referencia y U una restricción de unicidad. Las fechas operativas llevan zona y se comparan en UTC.

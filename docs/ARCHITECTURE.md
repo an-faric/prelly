@@ -1,5 +1,13 @@
 # Arquitectura técnica propuesta
 
+## Fase 3 · Web conectada
+
+`app/page.tsx` decide al compilar entre la experiencia local y `src/cloud/Connected.tsx`. La interfaz utiliza Supabase Auth y PostgREST. El cliente solo recibe URL y clave publicable. Las operaciones competitivas pasan por `public.atlas`, implementada en la [migración](../supabase/migrations/20261222000100_atlas.sql). No hace falta un servidor de Next.js con credenciales privilegiadas.
+
+Cada identidad abre una instancia distinta del juego y su propia clave de IndexedDB. El invitado conserva `session-v2`. La cuenta utiliza `profile-v3-<uuid>`. Al iniciar sesión, terminar partidas, recuperar conexión, volver a la ventana o pulsar Actualizar se envían lotes de hasta 50 partidas terminadas y se recorre el historial remoto en páginas de 100. Las partidas se deduplican por cuenta y milisegundo de finalización. Las diarias locales cuentan una vez por fecha al combinar el historial. Dos partidas que terminen en el mismo milisegundo para la misma cuenta pueden colisionar. Las partidas locales en curso siguen en el dispositivo.
+
+La liga mantiene una fuente de verdad propia. Al abrir el reto el servidor elige cinco preguntas aprobadas, guarda el orden y las rarezas y reserva un intento por cuenta y día. Un bloqueo de fila serializa cada envío. Repetir el mismo turno y Z devuelve el estado actual. Una elección diferente en un turno ya respondido se rechaza. Solo se devuelven las soluciones de rondas confirmadas. La tabla de resultados se vuelve a consultar al cambiar de filtro o actualizar la cuenta. Las notas de diseño que siguen incluyen propuestas de fases futuras.
+
 ## Implementación local de fase 2
 
 Next.js App Router exporta una página estática. La interfaz React y la edición HTML compilada con esbuild comparten `Atlas`. TypeScript estricto 5.9.3 ofrece una base conocida para Next y Vitest. Las versiones exactas figuran en el archivo de bloqueo. CSS controla la geometría, los temas y las transiciones sin dependencias de animación. Un diccionario tipado ES/EN evita rutas y proveedores de idioma para una única vista. Se distribuyen las dos familias tipográficas localmente.

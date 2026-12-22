@@ -1,5 +1,11 @@
 # Puntuación y rareza
 
+## Liga · Edición 3
+
+Cada una de las cinco rondas oficiales vale hasta 20 puntos. PostgreSQL fija los niveles de las respuestas para toda la fecha UTC. Toma la distribución editorial y la suaviza con los aciertos elegibles de la misma pregunta y posición en los 90 días anteriores. Se excluyen fechas anuladas, respaldos personales y votos sin todas las soluciones disponibles. Una exposición previa a la misma pregunta y posición en la ventana bloquea una segunda contribución, incluso si la primera elección fue errónea. El cierre de una ronda anterior puede afectar al mejor nivel aún alcanzable.
+
+Sin observaciones anteriores se indica rareza editorial. De 1 a 199 aciertos se identifica una estimación con datos limitados. Desde 200 se identifica una estimación con datos de juego. El juego no muestra frecuencias individuales. Las pruebas utilizan cuentas y distribuciones de ensayo. No hay observaciones de una población real en producción.
+
 ## Edición 2.0 · De 0 a 100 por partida
 
 El máximo es **100** en todos los modos. El juego distingue la puntuación estratégica, los aciertos y los XP acumulados. Acertar todas las preguntas permite una precisión del 100 %, aunque la puntuación sea inferior.
@@ -18,7 +24,7 @@ En el grupo 17, con 20 puntos en juego y todas las opciones disponibles, el asta
 
 ## Cómo se determina la rareza
 
-En F2 se emplean exclusivamente los pesos editoriales, equivalentes al caso N = 0. La parte de recuentos históricos se propone para F3. La escala se implementa en `src/domain/scoring.ts` y la selección previa en `src/domain/game.ts`.
+En F2 se emplean exclusivamente los pesos editoriales, equivalentes al caso N = 0. La liga de F3 incorpora recuentos históricos en PostgreSQL. La escala se implementa en `src/domain/scoring.ts` y la selección previa en `src/domain/game.ts`.
 
 **Primero se decide si la respuesta es válida.** Un fallo u omisión vale 0 puntos. Un acierto cuenta siempre como uno en el informe académico. Los puntos de juego dependen de la versión de la pregunta y de la elección.
 

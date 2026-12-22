@@ -1,5 +1,13 @@
 # Estrategia de verificación
 
+## Fase 3 · Backend y regresión
+
+**Pruebas reproducibles.** TypeScript estricto, compilación web con y sin configuración y edición autónoma. La suite de Vitest suma 130 pruebas superadas. Se volvieron a ejecutar los 21 recorridos Playwright en la web sin variables y los mismos 21 en el HTML local, todos superados. En `tests/unit/cloud.test.ts` se ejecuta la migración en PostgreSQL integrado con PGlite. Un esquema de Auth de prueba permite simular distintas identidades y permisos. Los casos comprueban denegación de acceso, respaldo privado, importación idempotente, revisión independiente, cambios de turno, reenvíos, límite de 100 puntos, consentimiento y empates, recuentos históricos, congelación de rareza y anulación.
+
+**Ensayo de integración local.** La imagen completa de Supabase excedió el espacio disponible con el controlador VFS de Docker. En el ensayo alternativo se usaron PostgreSQL 17, Supabase Auth v2.199.0, PostgREST v16.8, Mailpit v1.31.3 y un enrutador HTTP de prueba en la interfaz local. Las cuentas fueron ficticias. En Chromium se completó el inicio de sesión por enlace y PKCE, la partida libre, el envío de cinco preguntas de ensayo y su aprobación desde una identidad diferente. Se recibió un informe, se comprobó una partida oficial de 100 puntos, se ocultó y volvió a mostrar el alias y se recuperaron en otro navegador el historial, la colección y el resultado oficial. Se comprobó que al cerrar sesión el invitado no tenía acceso a ese progreso.
+
+Los registros de prueba se descartaron. No se han utilizado participantes reales ni se ha certificado el contenido de competición. No se probaron el flujo de Google con credenciales reales, la entrega de correo externo, la infraestructura alojada ni el rendimiento de producción. Para repetir el ensayo manual consultar [la guía de Supabase](../supabase/README.md).
+
 ## Fase 2 · Pruebas ejecutadas
 
 Desde la raíz, con Node 24, npm y Python 3 para el servidor HTTP de pruebas, instalar con `npm ci`. Playwright utiliza Chromium. Se puede instalar con `npx playwright install chromium` o indicar la ruta de un Chromium compatible mediante `CHROMIUM_PATH`. En el entorno de desarrollo se usó `/usr/bin/chromium`.

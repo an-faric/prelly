@@ -1,5 +1,9 @@
 # Operación y costes
 
+## Fase 3 · Preparación
+
+La [guía del backend](../supabase/README.md) cubre el entorno local, la migración, las variables públicas y los permisos. El envío del código a GitHub conserva el repositorio privado. No configura un alojamiento, un proyecto Supabase remoto ni Google OAuth. Las credenciales y los datos de las pruebas locales quedan fuera del repositorio.
+
 ## Presupuesto orientativo
 
 Importes en euros por mes, como **reservas de planificación** para comparar escenarios. No son tarifas de proveedores ni presupuestos comerciales. Sin impuestos, trabajo editorial, desarrollo, revisiones jurídicas, auditoría externa ni dominio. La fase 0 no requiere contratar servicios.

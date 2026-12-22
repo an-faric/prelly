@@ -4,7 +4,9 @@
 
 Juego web de química en español e inglés. En cada ronda hay varias respuestas correctas. El reto consiste en encontrar una que pocos elegirían y guardar opciones para las preguntas siguientes.
 
-**Fase 2 · Atlas de bolsillo.** Juega al reto diario o configura una partida de 3, 5 o 10 rondas. Cada partida vale hasta **100 puntos**. Acertar con la opción más rara aún disponible aporta el máximo de la ronda. Un error suma cero y bloquea el elemento elegido. La rareza es una estimación editorial. Se muestran por separado los aciertos y la experiencia.
+**Fase 3 · Cuenta y liga.** La web permite acceder con un enlace de correo o Google, sincronizar partidas terminadas y competir en una liga diaria validada en PostgreSQL. [Configurar Supabase y la revisión de preguntas](supabase/README.md). Al compilar sin variables se conserva la experiencia local. La edición HTML autónoma siempre funciona como invitado.
+
+**Atlas de bolsillo.** Juega al reto diario o configura una partida de 3, 5 o 10 rondas. Cada partida vale hasta **100 puntos**. Acertar con la opción más rara aún disponible aporta el máximo de la ronda. Un error suma cero y bloquea el elemento elegido. La partida local usa estimaciones editoriales. En la liga se incorporan los aciertos elegibles de días anteriores. Se muestran por separado los aciertos y la experiencia.
 
 ## Probar el juego
 
@@ -17,7 +19,7 @@ npm ci
 npm run dev
 ```
 
-Abre la dirección local que indique Next.js. No se necesitan credenciales ni variables de entorno. La compilación `npm run build` crea una exportación estática en `out/` que requiere un servidor HTTP. Para la edición de un solo archivo, `npm run portable` crea `dist/118.html`.
+Abre la dirección local que indique Next.js. El modo invitado funciona sin credenciales ni variables de entorno. La compilación `npm run build` crea una exportación estática en `out/` que requiere un servidor HTTP. Para la edición de un solo archivo, `npm run portable` crea `dist/118.html`.
 
 ## Modos y progreso
 
@@ -26,7 +28,7 @@ Abre la dirección local que indique Next.js. No se necesitan credenciales ni va
 - **Controles.** Usa flechas e Intro o abre la lista para buscar. Puedes cambiar la selección antes de confirmar. En móvil se puede desplazar o ampliar la tabla. Cambiar de idioma conserva la partida.
 - **Colección y progreso.** Al terminar se registran el historial, los récords por configuración y los descubrimientos. Ganas 10 XP por acierto y 2 por ronda. Cada 100 XP subes de nivel. Los 118 elementos se pueden descubrir con el banco actual.
 - **Almacenamiento.** IndexedDB guarda por origen de navegador. Se recupera la partida de F1 si se usa el mismo almacén. Las respuestas antiguas se recalculan sobre 100. Abrir otro archivo local, borrar los datos o cambiar de dispositivo puede separar los historiales. Si se deniega el acceso, se avisa y se juega en memoria hasta cerrar o recargar.
-- **Límites.** Se contrastaron las 100 listas bilingües de soluciones con las fuentes y cálculos documentados. Siguen pendientes la revisión humana independiente y la prueba formativa. No hay cuentas, clasificación remota, actividad docente ni publicación.
+- **Límites.** Se contrastaron las 100 listas bilingües de soluciones con las fuentes y cálculos documentados. Siguen pendientes la revisión humana independiente y la prueba formativa. No se ha publicado la aplicación ni activado un proyecto remoto o el aula. La liga necesita preguntas aprobadas en la base privada.
 
 ## Verificación
 

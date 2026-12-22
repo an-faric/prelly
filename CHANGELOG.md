@@ -1,5 +1,14 @@
 # Historial de 118
 
+## 0.3.0 · Fase 3 · Backend y liga
+
+- Supabase Auth con enlace de correo mediante PKCE, integración opcional de Google y cierre de sesión en el dispositivo.
+- Perfiles privados, alias generado, importación voluntaria del historial de invitado y sincronización de partidas terminadas por cuenta. Aislamiento del progreso local entre sesiones.
+- Liga de cinco rondas con soluciones reservadas al servidor, puntuación sobre 100, reserva por cuenta y fecha UTC, validación de turno e idempotencia por ronda y elección.
+- Rareza calculada en PostgreSQL con resultados comparables y pesos editoriales. Clasificaciones diaria, semanal e histórica con participación voluntaria.
+- Panel de revisión independiente, informes de incidencias y retirada de ediciones. Migración SQL con RLS y pruebas de aislamiento, cálculo y moderación.
+- El HTML autónomo sigue disponible para uso local. El proyecto no está publicado.
+
 ## 0.2.0 · Fase 2 · MVP local
 
 - Portada ilustrada de Atlas de bolsillo, navegación bilingüe y ajustes de juego libre con límites de duración, subconjuntos, temas, ayudas y tiempo.

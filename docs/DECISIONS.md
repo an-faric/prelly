@@ -1,5 +1,13 @@
 # Registro de decisiones
 
+## Validación de F3
+
+Se autorizó implementar el backend y sincronizar el código con el repositorio privado `an-faric/prelly`. El repositorio remoto estaba vacío. Se guardó la fase 2 como primer commit de `main` y la fase 3 en cambios posteriores, sin publicación de la aplicación.
+
+Se eligió una RPC PostgreSQL privada por defecto y expuesta solo a usuarios autenticados. Valida el correo y aplica los permisos en cada operación. La web y la copia descargable funcionan sin Supabase. Con las variables públicas configuradas se habilita **Cuenta y liga** en la web. El proveedor Google se activa por separado. El acceso educativo y el permiso revisor requieren asignación administrativa.
+
+El historial local se sincroniza como respaldo personal sin efecto competitivo. Los intentos de liga tienen historial propio, orden y rareza fijados por el servidor. El banco local de 100 preguntas permanece público para jugar sin red. Se requiere otro banco revisado para competir. La anulación conserva registros para auditoría y excluye una edición entera para que los máximos sigan siendo comparables.
+
 ## Validación de F2
 
 Autorizada la fase 2 con un máximo de 100 puntos por partida, independiente de su longitud. El reto diario y el progreso se guardan en el dispositivo.

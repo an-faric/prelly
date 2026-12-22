@@ -53,7 +53,9 @@ El objetivo editorial posterior de 500 preguntas depende de la capacidad de revi
 
 ### Daily 118
 
-Inicio → reto → cinco rondas → resumen → compartir o practicar. El reloj oficial cambia a las 00:00 UTC. Se mostrará la hora local del siguiente reto. Desde F3, iniciar reserva el intento y recargar lo reanuda. Al cambiar de día el intento inconcluso queda fuera de clasificación y se puede acabar como práctica. Solo completar a tiempo mantiene la racha. Si no hay conexión se ofrece práctica separada. En F2 el control es únicamente local.
+La portada abre el reto diario local en ambos modos de acceso. Su práctica no altera la racha. El cierre es a las 00:00 UTC y se muestra la hora equivalente local. Una partida local inconclusa puede terminarse en práctica al cambiar de día.
+
+En una web conectada, **Cuenta y liga** ofrece un reto oficial separado de cinco rondas. Se reserva al iniciarlo y se reanuda al volver a entrar en la liga desde la misma cuenta. Se utiliza el día UTC del servidor. Al expirar el plazo se cierra el intento y queda fuera de las clasificaciones. La liga requiere conexión y conserva un historial separado del progreso personal. Solo el reto local admite repetición y práctica sin conexión.
 
 ### Juego libre
 

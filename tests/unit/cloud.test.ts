@@ -141,3 +141,28 @@ it("uses prior eligible choices, fixes the snapshot and supports voiding reports
   await login(3);
   expect((await rpc("play")).unavailable).toBe(true);
 });
+
+it("prevents a reviewer or a school profile from enabling public results",async()=>{
+  await login(2);
+  await expect(rpc("sync",{visible:true})).rejects.toThrow(/check constraint/);
+  await db.exec(`reset role; update atlas_private.profiles set educational=true,visible=false where id='${uid(4)}'`);
+  await login(4);
+  expect((await rpc("sync")).educational).toBe(true);
+  await expect(rpc("sync",{visible:true})).rejects.toThrow(/check constraint/);
+});
+
+it("imports a finished guest history once while retaining any active free game",()=>{
+  const deck=[11,4,6,2,17];
+  const session=reducePlayer(empty,{type:"free",settings:defaults,deck},1000);
+  let p=session;
+  for(const z of [15,117,27,20,5]) {
+    p=reducePlayer(p,{type:"select",z},1010);
+    p=reducePlayer(p,{type:"confirm"},1020);
+    p=reducePlayer(p,{type:"next"},1030);
+  }
+  const action={type:"merge",history:p.history} as const;
+  const restored=reducePlayer(session,action,2000);
+  expect(restored.free).toBe(session.free);
+  expect(restored.history).toHaveLength(1);
+  expect(reducePlayer(restored,action,2000)).toBe(restored);
+});

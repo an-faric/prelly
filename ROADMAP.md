@@ -1,5 +1,11 @@
 # Hoja de ruta
 
+## Estado de la fase 3
+
+Implementados los bloques 3.1–3.4 en el repositorio. La referencia de ejecución es [la guía de Supabase](supabase/README.md). La web local, el acceso por enlace, el envío por ronda, los resultados y la sincronización entre navegadores se probaron con servicios locales y datos de ensayo. No se ha configurado ningún proyecto remoto.
+
+Antes de una puesta en servicio faltan decisiones de región, tratamiento de datos y presupuesto, configurar correo y credenciales Google, completar la revisión humana del banco privado, probar el proyecto remoto y verificar copias, carga y recuperación. El siguiente desarrollo previsto es F4, salas multijugador. No se han iniciado salas, clases ni publicación.
+
 ## Estado de la fase 2
 
 MVP técnico local implementado. El banco de 100 preguntas con 665 soluciones cubre los 118 elementos. Los bloques 2.1–2.5 disponen de pruebas automáticas y revisión visual en Chromium. La nota máxima es de 100 puntos por partida, con aciertos y experiencia independientes. El [informe de pruebas](docs/TESTING.md) especifica los límites de la comprobación.
