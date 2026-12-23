@@ -1,20 +1,19 @@
 import { defineConfig } from "@playwright/test";
-
-const portable = process.env.PORTABLE === "1";
-const port = portable ? 3021 : 3020;
-const origin = `http://127.0.0.1:${port}`;
-
+const baseURL = process.env.TEST_URL || "http://127.0.0.1:3000";
 export default defineConfig({
-  testDir: "./tests/browser",
-  workers: 2,
+  testDir: "tests/e2e",
+  workers: 1,
+  timeout: 45000,
   use: {
-    baseURL: origin + (portable ? "/118.html" : "/"),
-    viewport: { width: 1366, height: 768 },
+    baseURL,
+    permissions: ["clipboard-read", "clipboard-write"],
     launchOptions: { executablePath: process.env.CHROMIUM_PATH },
   },
-  webServer: {
-    command: `python3 -m http.server ${port} --bind 127.0.0.1 --directory ${portable ? "dist" : "out"}`,
-    port,
-    stdout: "ignore", stderr: "ignore",
-  },
+  webServer: process.env.TEST_URL
+    ? undefined
+    : {
+        command: "npm run dev -- --hostname 127.0.0.1",
+        url: baseURL,
+        timeout: 120000,
+      },
 });

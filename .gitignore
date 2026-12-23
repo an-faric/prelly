@@ -8,3 +8,11 @@ playwright-report/
 test-results/
 .env*
 .DS_Store
+
+!.env.example
+*.log
+.terraform/
+*.tfstate*
+
+*.tfvars
+*.tfplan

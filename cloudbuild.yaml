@@ -1,0 +1,21 @@
+substitutions:
+  _REGION: europe-southwest1
+  _MODE: deploy
+steps:
+  - name: node:24-alpine
+    entrypoint: sh
+    args:
+      - -ec
+      - npm ci && npm run typecheck && npm run lint && npm run validate:questions && npm test
+  - name: gcr.io/cloud-builders/docker
+    args: ['build','-t','${_REGION}-docker.pkg.dev/$PROJECT_ID/repo-211-once-metros/app:$COMMIT_SHA','-t','${_REGION}-docker.pkg.dev/$PROJECT_ID/repo-211-once-metros/app:latest','.']
+  - name: gcr.io/cloud-builders/docker
+    args: ['push','--all-tags','${_REGION}-docker.pkg.dev/$PROJECT_ID/repo-211-once-metros/app']
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: sh
+    args:
+      - -ec
+      - |
+        if [ "${_MODE}" = deploy ]; then
+          gcloud run deploy once-metros-211 --project="$PROJECT_ID" --platform=managed --image="${_REGION}-docker.pkg.dev/$PROJECT_ID/repo-211-once-metros/app:$COMMIT_SHA" --region="${_REGION}" --quiet
+        fi
